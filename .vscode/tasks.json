@@ -27,16 +27,16 @@
             "label": "clean solution",
             "type": "shell",
             "options": {
-                "cwd": "${workspaceFolder}/"
+                "cwd": "${workspaceFolder}"
             },
             "presentation": {
                 "echo": true
             },
-            "command": "bash  ./lib/clean.sh",
+            "command": "just clean",
             "problemMatcher": []
         },
         {
-            "label": "Install locally",
+            "label": "Publish locally",
             "type": "shell",
             "options": {
                 "cwd": "${workspaceFolder}/"
@@ -44,19 +44,7 @@
             "presentation": {
                 "echo": true
             },
-            "command": "bash  ./lib/installLocally.sh",
-            "problemMatcher": []
-        },
-        {
-            "label": "publish",
-            "type": "shell",
-            "options": {
-                "cwd": "${workspaceFolder}/"
-            },
-            "presentation": {
-                "echo": true
-            },
-            "command": "bash  ./lib/installLocally.sh",
+            "command": "just publish-locally",
             "problemMatcher": []
         }
     ]

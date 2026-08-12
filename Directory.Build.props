@@ -1,0 +1,18 @@
+<Project>
+  <!-- See https://aka.ms/dotnet/msbuild/customize for more details on customizing your build -->
+  <PropertyGroup>
+    <Authors>Niall Duane</Authors>
+
+    <TargetFramework>net10.0</TargetFramework>
+
+    <RepositoryUrl>https://github.com/niallduane/tada</RepositoryUrl>
+
+    <PackageReadmeFile>Readme.md</PackageReadmeFile>
+    <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
+
+    <RepositoryUrl>https://github.com/niallduane/tada</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/niallduane/tada</PackageProjectUrl>
+    
+    <!-- <PackageIcon>icon.png</PackageIcon> -->
+  </PropertyGroup>
+</Project>

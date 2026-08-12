@@ -1,10 +1,14 @@
 dotnet new install Tada.TemplatePack;
 dotnet new editorconfig;
 dotnet new gitignore;
+dotnet new gitattributes;
+dotnet new nugetconfig;
 dotnet new tool-manifest;
+
+dotnet new packagesprops;
+
 dotnet new globaljson --roll-forward feature;
 
-dotnet tool install swashbuckle.aspnetcore.cli;
 dotnet tool install dotnet-ef;
 dotnet tool install dotnet-format;
 dotnet tool install Tada;
@@ -76,7 +80,8 @@ dotnet add "./src/4.Presentation/$SOLUTION_NAME.Presentation.Api/$SOLUTION_NAME.
 dotnet add "./src/4.Presentation/$SOLUTION_NAME.Presentation.Api/$SOLUTION_NAME.Presentation.Api.csproj" reference "./src/3.Services/$SOLUTION_NAME.Services/$SOLUTION_NAME.Services.csproj";
 dotnet add "./src/4.Presentation/$SOLUTION_NAME.Presentation.Api/$SOLUTION_NAME.Presentation.Api.csproj" package Microsoft.AspNetCore.Mvc.Versioning;
 dotnet add "./src/4.Presentation/$SOLUTION_NAME.Presentation.Api/$SOLUTION_NAME.Presentation.Api.csproj" package Microsoft.AspNetCore.Mvc.Versioning.ApiExplorer;
-dotnet add "./src/4.Presentation/$SOLUTION_NAME.Presentation.Api/$SOLUTION_NAME.Presentation.Api.csproj" package Swashbuckle.AspNetCore.Annotations;
+dotnet add "./src/4.Presentation/$SOLUTION_NAME.Presentation.Api/$SOLUTION_NAME.Presentation.Api.csproj" package Microsoft.AspNetCore.OpenApi;
+dotnet add "./src/4.Presentation/$SOLUTION_NAME.Presentation.Api/$SOLUTION_NAME.Presentation.Api.csproj" packagge Scalar.AspNetCore;
 
 dotnet sln add "./src/4.Presentation/$SOLUTION_NAME.Presentation.Api/$SOLUTION_NAME.Presentation.Api.csproj";
 

@@ -17,13 +17,13 @@ tada add service Order --type full
 tada db add Initial
 
 # start sql server docker container
-docker compose up -d
+# docker compose up -d
 
 # Apply migration to database
-tada db update
+# tada db update
 
 # start the app
-tada app serve
+# tada app serve
 
 # Next Steps
 # Add properties to the database properties
