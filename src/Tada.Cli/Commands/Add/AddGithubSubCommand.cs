@@ -15,7 +15,7 @@ public class AddGithubSubCommand : Command
         var ns = config?.Namespace ?? "tada";
 
         var shell = new ProcessShell();
-        shell.Execute("dotnet", "new install Tada.TemplatePack");
+        
         shell.Execute("dotnet", $"new tada-sln-github");
 
         ConsoleWriter.Success($"github workflows and templates added");

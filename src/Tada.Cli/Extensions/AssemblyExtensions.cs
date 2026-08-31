@@ -11,4 +11,21 @@ public static class AssemblyExtensions
         using StreamReader reader = new(stream);
         return reader.ReadToEnd();
     }
+
+    public static string GetScriptText(this string scriptName)
+    {
+        var assembly = Assembly.GetExecutingAssembly();
+        return assembly.GetResourceText(scriptName);
+    }
+
+    public static string ConcatScripts(this string[] scriptNames, string solutionName)
+    {
+        var assembly = Assembly.GetExecutingAssembly();
+        var scripts = scriptNames.Select(scriptName => assembly.GetResourceText(scriptName));
+        return string.Join(Environment.NewLine, scripts)
+            .ReplaceSolutionName(solutionName)
+            .Replace("\r\n", "")
+            .Replace("\n", "");
+    }
+
 }

@@ -4,7 +4,6 @@
 	  <PackAsTool>true</PackAsTool>
 
     <OutputType>Exe</OutputType>
-    <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
 
@@ -15,24 +14,18 @@
     <PackageOutputPath>../../output</PackageOutputPath>
 
     <Title>Tada CLI</Title>
-    <Authors>Niall Duane</Authors>
     <Description>CLI tool for creating and using Tada applications.</Description>
     <PackageTags>cli;command;tada</PackageTags>
-    <PackageReadmeFile>Readme.md</PackageReadmeFile>
-    <RepositoryUrl>https://github.com/niallduane/tada</RepositoryUrl>
-    <PackageProjectUrl>https://github.com/niallduane/tada</PackageProjectUrl>
-    <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
-    <!-- <PackageIcon>icon.png</PackageIcon> -->
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.CodeAnalysis" Version="4.7.0" />
-    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.7.0" />
-    <PackageReference Include="System.CommandLine" Version="2.0.0-beta4.22272.1" />
+    <PackageReference Include="Microsoft.CodeAnalysis" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+    <PackageReference Include="System.CommandLine" />
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="Scripts\*.ps1">
+    <EmbeddedResource Include="Scripts\**\*.ps1">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </EmbeddedResource>
   </ItemGroup>

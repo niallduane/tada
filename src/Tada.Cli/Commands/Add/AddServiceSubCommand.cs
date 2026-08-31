@@ -42,7 +42,7 @@ public class AddServiceSubCommand : Command
         ConsoleWriter.Start($"Adding {name} service");
 
         var shell = new ProcessShell();
-        shell.Execute("dotnet", "new install Tada.TemplatePack");
+        
         shell.Execute("dotnet", $"new tada-domain-service -n {name} --nameSpace {ns} --idType \"{config?.Templates.Entity.IdType}\" --idTypeNameSpace \"{config?.Templates.Entity.IdTypeNameSpace}\"");
 
         shell.Execute("dotnet", $"new tada-service-basic -n {name} --nameSpace {ns} --use_validators {(!excludeValidations).ToString().ToLower()} --use_repository {(!excludeRepository).ToString().ToLower()} --idType \"{config?.Templates.Entity.IdType}\" --idTypeNameSpace \"{config?.Templates.Entity.IdTypeNameSpace}\"");

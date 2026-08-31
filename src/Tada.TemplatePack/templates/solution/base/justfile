@@ -1,0 +1,63 @@
+# Import personal justfile if it exists
+import? 'justfile.my'
+
+justfile_path := justfile_directory()
+
+current_dir := invocation_directory()
+
+# Default recipe to list all available commands
+default:
+    @just --list
+
+help:
+    @just --list
+
+[group('setup')]
+setup:
+    tada install
+    dotnet tool restore
+    dotnet husky install
+
+[group('build')]
+clean:
+    dotnet clean
+
+[group('build')]
+build:
+    dotnet build
+
+[group('run')]
+run:
+    docker compose up -d
+    dotnet watch run  --project ./src/4.Presentation/TadaSourceName.Presentation.Api/TadaSourceName.Presentation.Api.csproj
+
+[group('build')]
+test:
+    dotnet test
+
+[group('deploy')]
+pack: 
+    dotnet pack
+
+[working-directory: './src/2.Infrastructure/Database/TadaSourceName.Infrastructure.Database']
+[group('migrations')]
+update-database:
+    dotnet ef database update
+
+[working-directory: './src/2.Infrastructure/Database/TadaSourceName.Infrastructure.Database']
+[group('migrations')]
+add-migration migrationName: 
+    dotnet ef migrations add {{migrationName}} --context DatabaseContext --output-dir Migrations
+
+[working-directory: './src/2.Infrastructure/Database/TadaSourceName.Infrastructure.Database']
+[group('migrations')]
+remove-migration:
+    dotnet build
+
+[group('docker')]
+docker-up:
+    docker compose up -d
+
+[group('docker')]
+docker-down:
+    docker compose down

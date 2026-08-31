@@ -6,7 +6,7 @@ namespace TadaSourceName.Presentation.Api.Controllers;
 /// <summary>
 /// A base controller with Hateoas link methods
 /// </summary>
-public class HateoasController : ControllerBase
+public abstract class HateoasController : ControllerBase
 {
     /// <summary>
     /// Generator for links in responses

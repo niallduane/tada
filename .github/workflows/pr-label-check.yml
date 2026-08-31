@@ -1,0 +1,23 @@
+name: "PR Label Check"
+
+on:
+  pull_request:
+    types: [opened, labeled, unlabeled, synchronize]
+
+jobs:
+  check_labels:
+    name: Verify Labels Exist
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    steps:
+      - name: Check for Labels
+        uses: mheap/github-action-required-labels@v5
+        with:
+          # Require at least one label from this comma-separated list.
+          # Must accept every label the release-drafter version-resolver recognises
+          # (see .github/release-drafter.yml), otherwise a PR labelled only for a
+          # version bump (e.g. `major`) would fail this required-label check.
+          mode: minimum
+          count: 1
+          labels: "major,breaking,minor,enhancement,feature,patch,bug,fix,maintenance"

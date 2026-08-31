@@ -5,6 +5,8 @@ using Tada.Cli.Extensions;
 using Tada.Cli.Types;
 using Tada.Cli.Models;
 
+using  Tada.Cli.Services;
+
 namespace Tada.Cli.Commands;
 
 public class NewSolutionCommand : Command
@@ -32,8 +34,16 @@ public class NewSolutionCommand : Command
         }
 
         var shell = new ProcessShell();
-        shell.Execute(Assembly.GetExecutingAssembly().GetResourceText("Scripts.NewSolution.ps1")
-            .Replace("$SOLUTION_NAME", solutionName));
+        shell.Execute("Scripts.NewSolution.ps1".GetScriptText()
+            .Replace("$SCRIPTS", new string[]
+                {
+                "Scripts.Domain.AddDomainProjects.ps1",
+                "Scripts.Infrastructure.Database.AddDatabaseProjects.ps1",
+                "Scripts.Services.AddServiceProjects.ps1",
+                "Scripts.Presentation.AddWebApiProjects.ps1"
+                }
+                .ConcatScripts(solutionName))
+            .ReplaceSolutionName(solutionName));
 
         var config = ConfigurationLoader.LoadTadaFile()!;
 
@@ -48,7 +58,7 @@ public class NewSolutionCommand : Command
                 ContainerId = $"{solutionName.ToLower()}-db"
             };
 
-            shell.Execute(Assembly.GetExecutingAssembly().GetResourceText("Scripts.AddMySql.ps1")
+            shell.Execute(Assembly.GetExecutingAssembly().GetResourceText("Scripts.Infrastructure.Database.AddMySql.ps1")
                 .Replace("$SOLUTION_NAME", solutionName));
 
             shell.Execute("dotnet", $"user-secrets set \"ConnectionStrings:Database\" \"server=localhost;port=3308;database={config.Database.Name}db;uid={config.Database.Username};pwd={config.Database.Password};ConvertZeroDateTime=True\" -p \"./src/2.Infrastructure/Database/{solutionName}.Infrastructure.Database/{solutionName}.Infrastructure.Database.csproj\"");
@@ -64,7 +74,7 @@ public class NewSolutionCommand : Command
                 ContainerId = $"{solutionName.ToLower()}-db"
             };
 
-            shell.Execute(Assembly.GetExecutingAssembly().GetResourceText("Scripts.AddPostgres.ps1")
+            shell.Execute(Assembly.GetExecutingAssembly().GetResourceText("Scripts.Infrastructure.Database.AddPostgres.ps1")
                 .Replace("$SOLUTION_NAME", solutionName));
 
             shell.Execute("dotnet", $"user-secrets set \"ConnectionStrings:Database\" \"Server=localhost;Port=5432;Database={config.Database.Name}db;Username={config.Database.Username};Password={config.Database.Password};\" -p \"./src/2.Infrastructure/Database/{solutionName}.Infrastructure.Database/{solutionName}.Infrastructure.Database.csproj\"");
@@ -80,7 +90,7 @@ public class NewSolutionCommand : Command
                 ContainerId = $"{solutionName.ToLower()}-db"
             };
 
-            shell.Execute(Assembly.GetExecutingAssembly().GetResourceText("Scripts.AddSqlServer.ps1")
+            shell.Execute(Assembly.GetExecutingAssembly().GetResourceText("Scripts.Infrastructure.Database.AddSqlServer.ps1")
                 .Replace("$SOLUTION_NAME", solutionName));
 
             shell.Execute("dotnet", $"user-secrets set \"ConnectionStrings:Database\" \"Server=localhost,1433;Database={config.Database.Name};User Id={config.Database.Username};Password={config.Database.Password};TrustServerCertificate=True;\" -p \"./src/2.Infrastructure/Database/{solutionName}.Infrastructure.Database/{solutionName}.Infrastructure.Database.csproj\"");
@@ -122,12 +132,16 @@ builder.Services.Register(builder.Configuration);
         "
             },
             {
-                "builder.Services.AddEndpointsApiExplorer();",
-                "builder.Services.RegisterSwagger(builder.Configuration);"
+                "// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi",
+                "// OpenAPI and the Scalar UI are configured in Startup/OpenApiRegistration.cs"
             },
             {
-                "builder.Services.AddSwaggerGen();",
+                "builder.Services.AddOpenApi();",
                 ""
+            },
+            {
+                "app.MapOpenApi();",
+                "app.RegisterOpenApi();"
             },
             {
                 "app.Run();",
@@ -173,6 +187,15 @@ dotnet_naming_style.prefix_underscore.required_prefix = _
         ConfigurationLoader.Update(config);
 
         shell.DotnetFormat();
+
+        shell.Execute("dotnet new packagesprops");
+        var packagesPath = Path.Combine(Directory.GetCurrentDirectory(), $"Directory.Packages.props");
+        FileUpdater.UpdateContent(packagesPath, "<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>", 
+            @"<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <!-- Generate packages.lock.json so CI can restore in locked mode and cache on the lock hash -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>");
+
+        new CentralPackageManagerService().Migrate($"./{solutionName}.slnx");
 
         ConsoleWriter.Success("Project Created");
     }

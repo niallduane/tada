@@ -6,9 +6,9 @@ using TadaSourceName.Presentation.Api.Attributes;
 using TadaIdNameSpace;
 #endif 
 
-using Microsoft.AspNetCore.Mvc;
+using Asp.Versioning;
 
-using Swashbuckle.AspNetCore.Annotations;
+using Microsoft.AspNetCore.Mvc;
 
 namespace TadaSourceName.Presentation.Api.Controllers.v1;
 
@@ -31,7 +31,7 @@ public class TadaTemplateNameController(
     /// <param name="id"></param>
     /// <returns></returns>
     [HttpGet("{id}")]
-    [SwaggerOperation(OperationId = "GetTadaTemplateName", Description = "Get TadaTemplateName by id")]
+    [EndpointName("GetTadaTemplateName")]
     [ProducesResponseType(typeof(ApiResponse<GetTadaTemplateNameResponse>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
     public async Task<ApiResponse<GetTadaTemplateNameResponse>> GetTadaTemplateName([FromRoute] TadaIdType id)
@@ -46,7 +46,7 @@ public class TadaTemplateNameController(
     /// </summary>
     /// <returns></returns>
     [HttpGet]
-    [SwaggerOperation(OperationId = "ListTadaTemplateNames", Description = "Get List of TadaTemplateNames")]
+    [EndpointName("ListTadaTemplateNames")]
     [ProducesResponseType(typeof(PagedApiResponse<ListTadaTemplateNameItem>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
     public async Task<PagedApiResponse<ListTadaTemplateNameItem>> ListTadaTemplateNames([FromQuery] ListTadaTemplateNameRequest request)
@@ -63,7 +63,7 @@ public class TadaTemplateNameController(
     /// <param name="body"></param>
     /// <returns></returns>
     [HttpPost]
-    [SwaggerOperation(OperationId = "CreateTadaTemplateName", Description = "Create TadaTemplateName")]
+    [EndpointName("CreateTadaTemplateName")]
     [ProducesResponseType(typeof(ApiResponse<CreateTadaTemplateNameResponse>), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> CreateTadaTemplateName([FromBody] CreateTadaTemplateNameRequest body)
@@ -81,7 +81,7 @@ public class TadaTemplateNameController(
     /// <param name="body"></param>
     /// <returns></returns>
     [HttpPut("{id}")]
-    [SwaggerOperation(OperationId = "UpsertTadaTemplateName", Description = "Upsert TadaTemplateName")]
+    [EndpointName("UpsertTadaTemplateName")]
     [ProducesResponseType(typeof(ApiResponse<CreateTadaTemplateNameResponse>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ApiResponse<CreateTadaTemplateNameResponse>), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
@@ -102,7 +102,7 @@ public class TadaTemplateNameController(
     /// <param name="body"></param>
     /// <returns></returns>
     [HttpPatch("{id}")]
-    [SwaggerOperation(OperationId = "UpdateTadaTemplateName", Description = "Update TadaTemplateName")]
+    [EndpointName("UpdateTadaTemplateName")]
 
     [ProducesResponseType(typeof(ApiResponse<UpdateTadaTemplateNameResponse>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
@@ -124,7 +124,7 @@ public class TadaTemplateNameController(
     /// <param name="id"></param>
     /// <returns></returns>
     [HttpDelete("{id}")]
-    [SwaggerOperation(OperationId = "DeleteTadaTemplateName", Description = "Delete TadaTemplateName")]
+    [EndpointName("DeleteTadaTemplateName")]
     [ProducesResponseType(typeof(ApiResponse<DeleteTadaTemplateNameResponse>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
     public async Task<ApiResponse<DeleteTadaTemplateNameResponse>> DeleteTadaTemplateName([FromRoute] TadaIdType id)
