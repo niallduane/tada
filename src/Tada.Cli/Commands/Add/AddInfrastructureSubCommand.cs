@@ -27,7 +27,7 @@ public class AddInfrastructureSubCommand : Command
 
         var shell = new ProcessShell();
 
-        shell.Execute(Assembly.GetExecutingAssembly().GetResourceText("Scripts.NewInfrastructure.ps1")
+        shell.Execute(Assembly.GetExecutingAssembly().GetResourceText("Scripts.Infrastructure.NewInfrastructure.ps1")
             .Replace("$SOLUTION_NAME", ns)
             .Replace("$INFRA_NAME", name));
 

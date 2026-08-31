@@ -7,7 +7,7 @@ namespace TadaSourceName.Services.TadaTemplateNames.Validators;
 
 public class CreateTadaTemplateNameValidator: AbstractValidator<CreateTadaTemplateNameRequest>
 {
-    public CreateTadaTemplateNameValidator(ITadaTemplateNameRepository tadaTemplateNameRepository)
+    public CreateTadaTemplateNameValidator(ITadaTemplateNameRepository tadatemplatenameRepository)
     {
     }
 }

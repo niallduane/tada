@@ -2,9 +2,8 @@ using TadaSourceName.Domain.Core;
 
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Binders;
-using Microsoft.OpenApi.Models;
-
-using Swashbuckle.AspNetCore.SwaggerGen;
+using Microsoft.AspNetCore.OpenApi;
+using Microsoft.OpenApi;
 
 
 namespace TadaSourceName.Presentation.Api.Attributes;
@@ -89,43 +88,43 @@ public class RequestPatchBinderProvider : IModelBinderProvider
     }
 }
 
-public class RequestPatchOperationFilter : IOperationFilter
+/// <summary>
+/// Documents a <see cref="PatchRequest{T}"/> body as the model it patches, rather than as the
+/// dictionary it deserialises into.
+/// </summary>
+public class RequestPatchOperationTransformer : IOpenApiOperationTransformer
 {
-    public void Apply(OpenApiOperation operation, OperationFilterContext context)
+    public async Task TransformAsync(OpenApiOperation operation, OpenApiOperationTransformerContext context, CancellationToken cancellationToken)
     {
-        if (operation.Parameters == null)
+        foreach (var parameter in context.Description.ParameterDescriptions)
         {
-            return;
-        }
+            var patchRequestType = parameter.ModelMetadata.ModelType;
 
-        foreach (var parameter in context.ApiDescription.ParameterDescriptions)
-        {
-            var fromBodyGenericAttribute = parameter.CustomAttributes()
-                .FirstOrDefault(attr => attr.GetType() == typeof(FromRequestPatchAttribute));
-
-            if (fromBodyGenericAttribute != null)
+            if (!patchRequestType.IsGenericType || patchRequestType.GetGenericTypeDefinition() != typeof(PatchRequest<>))
             {
-                var openApiParameter = operation.Parameters
-                    .FirstOrDefault(p => p.Name == parameter.Name);
+                continue;
+            }
 
-                if (openApiParameter != null)
-                {
-                    operation.Parameters.Remove(openApiParameter);
-                }
+            var patchedModelType = patchRequestType.GetGenericArguments()[0];
+            var patchedModelSchema = await context.GetOrCreateSchemaAsync(patchedModelType, cancellationToken: cancellationToken);
 
-                var modelType = parameter.ModelMetadata.ModelType.GetGenericArguments()[0];
+            if (operation.RequestBody?.Content is not { Count: > 0 } content)
+            {
                 operation.RequestBody = new OpenApiRequestBody
                 {
-                    Content =
-                        {
-                            ["application/json"] = new OpenApiMediaType
-                            {
-                                Schema = context.SchemaGenerator.GenerateSchema(
-                                    modelType,
-                                    context.SchemaRepository)
-                            }
-                        }
+                    Required = true,
+                    Content = new Dictionary<string, OpenApiMediaType>
+                    {
+                        ["application/json"] = new OpenApiMediaType { Schema = patchedModelSchema }
+                    }
                 };
+
+                continue;
+            }
+
+            foreach (var mediaType in content.Values)
+            {
+                mediaType.Schema = patchedModelSchema;
             }
         }
     }

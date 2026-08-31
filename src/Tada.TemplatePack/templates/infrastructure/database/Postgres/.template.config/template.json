@@ -9,6 +9,16 @@
   "name": "Tada.database.postgres",
   "shortName": "tada-database-postgres",
   "sourceName": "TadaSourceName",
+  "symbols": {
+    "renameFile": {
+      "type": "generated",
+      "generator": "constant",
+      "parameters": {
+        "value": "."
+      },
+      "fileRename": "RenameToDot"
+    }
+  },
   "tags": {
     "language": "C#",
     "type": "item"

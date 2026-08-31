@@ -5,12 +5,12 @@
       // Use IntelliSense to find out which attributes exist for C# debugging
       // Use hover for the description of the existing attributes
       // For further information visit https://github.com/OmniSharp/omnisharp-vscode/blob/master/debugger-launchjson.md
-      "name": "Launch debugger with swagger page",
+      "name": "Launch debugger with scalar page",
       "type": "coreclr",
       "request": "launch",
       "preLaunchTask": "build",
       // If you have changed target frameworks, make sure to update the program path.
-      "program": "${workspaceFolder}/src/4.Presentation/TadaSourceName.Presentation.Api/bin/Debug/net8.0/TadaSourceName.Presentation.Api.dll",
+      "program": "${workspaceFolder}/src/4.Presentation/TadaSourceName.Presentation.Api/bin/Debug/net10.0/TadaSourceName.Presentation.Api.dll",
       "args": [],
       "cwd": "${workspaceFolder}/src/4.Presentation/TadaSourceName.Presentation.Api",
       "stopAtEntry": false,
@@ -18,7 +18,7 @@
       "serverReadyAction": {
         "action": "openExternally",
         "pattern": "\\bNow listening on:\\s+(https?://\\S+)",
-        "uriFormat": "%s/swagger"
+        "uriFormat": "%s/scalar"
       },
       "env": {
         "ASPNETCORE_ENVIRONMENT": "Development"
@@ -36,7 +36,7 @@
       "request": "launch",
       "preLaunchTask": "build",
       // If you have changed target frameworks, make sure to update the program path.
-      "program": "${workspaceFolder}/src/4.Presentation/TadaSourceName.Presentation.Api/bin/Debug/net8.0/TadaSourceName.Presentation.Api.dll",
+      "program": "${workspaceFolder}/src/4.Presentation/TadaSourceName.Presentation.Api/bin/Debug/net10.0/TadaSourceName.Presentation.Api.dll",
       "args": [],
       "cwd": "${workspaceFolder}/src/4.Presentation/TadaSourceName.Presentation.Api",
       "stopAtEntry": false,

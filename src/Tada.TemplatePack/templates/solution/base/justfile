@@ -3,7 +3,6 @@ import? 'justfile.my'
 
 justfile_path := justfile_directory()
 
-
 current_dir := invocation_directory()
 
 # Default recipe to list all available commands
@@ -12,6 +11,12 @@ default:
 
 help:
     @just --list
+
+[group('setup')]
+setup:
+    tada install
+    dotnet tool restore
+    dotnet husky install
 
 [group('build')]
 clean:

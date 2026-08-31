@@ -4,11 +4,11 @@
 
 services:
   tadasourcename-db:
-    image: postgres:14-alpine
+    image: postgres:latest
     ports:
       - 5432:5432
     volumes:
-      - ~/apps/postgres:/var/lib/postgresql/data
+      - ./.docker/database/data:/var/lib/postgresql
     environment:
       - POSTGRES_PASSWORD=P@ssw0rd
       - POSTGRES_USER=root
@@ -27,11 +27,11 @@ services:
     ports:
       - "6001:80"
     volumes:
-      - "./pgadmin.json:/pgadmin4/servers.json"
-    entrypoint:
-      - "/bin/sh"
-      - "-c"
-      - "/bin/echo 'db:5432:*:postgres:postgres' > /tmp/pgpassfile && chmod 0600 /tmp/pgpassfile && /entrypoint.sh"
-      - 
-
-
+      - "./.docker/database/pgadmin.json:/pgadmin4/servers.json"
+      - "./.docker/database/.pgpass:/tmp/pgpass"
+      - "./.docker/database/scripts/:/home"
+    entrypoint: >
+      /bin/sh -c "cp /tmp/pgpass /var/lib/pgadmin/pgpass &&
+                  chmod 600 /var/lib/pgadmin/pgpass &&
+                  export PGPASSFILE=/var/lib/pgadmin/pgpass &&
+                  /entrypoint.sh"

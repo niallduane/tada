@@ -34,12 +34,12 @@ public class ProcessShell
         _process.OutputDataReceived += (sender, e) =>
         {
             if (!string.IsNullOrEmpty(e.Data))
-                Console.WriteLine(e.Data);
+                ConsoleWriter.Standard(e.Data);
         };
         _process.ErrorDataReceived += (sender, e) =>
         {
             if (!string.IsNullOrEmpty(e.Data))
-                Console.WriteLine("ERROR: " + e.Data);
+                ConsoleWriter.Error("ERROR: " + e.Data);
         };
 
         if (_process.Start())
@@ -82,12 +82,12 @@ public class ProcessShell
         _process.OutputDataReceived += (sender, e) =>
         {
             if (!string.IsNullOrEmpty(e.Data))
-                Console.WriteLine(e.Data);
+                ConsoleWriter.Standard(e.Data);
         };
         _process.ErrorDataReceived += (sender, e) =>
         {
             if (!string.IsNullOrEmpty(e.Data))
-                Console.WriteLine("ERROR: " + e.Data);
+                ConsoleWriter.Error("ERROR: " + e.Data);
         };
 
 
@@ -114,12 +114,12 @@ public class ProcessShell
         _process.OutputDataReceived += (sender, e) =>
         {
             if (!string.IsNullOrEmpty(e.Data))
-                Console.WriteLine(e.Data);
+                ConsoleWriter.Standard(e.Data);
         };
         _process.ErrorDataReceived += (sender, e) =>
         {
             if (!string.IsNullOrEmpty(e.Data))
-                Console.WriteLine("ERROR: " + e.Data);
+                ConsoleWriter.Error("ERROR: " + e.Data);
         };
 
 

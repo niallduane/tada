@@ -8,7 +8,7 @@ Under the hood, it uses dotnet templates to create the solution.
 Every Tada solution contains
 
 * Database setup (Sql Server[Default], Mysql Or Postgres)
-* Api project with swagger configuration
+* Api project with OpenAPI and a Scalar API reference UI
 
 ## Prerequisites
 

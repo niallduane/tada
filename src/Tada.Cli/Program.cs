@@ -3,8 +3,6 @@
 using Tada.Cli;
 using Tada.Cli.Commands;
 using Tada.Cli.Commands.Add;
-using Tada.Cli.Commands.App;
-using Tada.Cli.Commands.Database;
 
 public class Program
 {
@@ -16,8 +14,6 @@ public class Program
         app.AddCommand(new UninstallCommand());
         app.AddCommand(new NewSolutionCommand());
         app.AddCommand(new AddCommand());
-        app.AddCommand(new DBCommand());
-        app.AddCommand(new AppCommand());
 
         try
         {

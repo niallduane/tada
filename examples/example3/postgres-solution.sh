@@ -7,20 +7,16 @@
 # To use copy this script into an empty folder and execute.
 
 tada new Example3 --dbtype postgres
-tada add service Organisation --type full
-tada add service User --type full
-tada add service Product --type full
-tada add service Customer --type full
-tada add service Order --type full
+tada add service Organisation --entity 
+# tada add service User --entity
+# tada add service Product --entity
+# tada add service Customer --entity
+# tada add service Order --entity
 
 # add a db migration called Initial
-tada db add Initial
-
-# start sql server docker container
-# docker compose up -d
-
-# Apply migration to database
-# tada db update
+just setup
+just add-migration Initial
+just update-database
 
 # start the app
 # tada app serve

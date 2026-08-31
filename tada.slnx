@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Tada.Cli/Tada.Cli.csproj" />
+    <Project Path="src/Tada.TemplatePack/Tada.TemplatePack.csproj" />
+  </Folder>
+</Solution>
